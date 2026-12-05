@@ -1,0 +1,4 @@
+NUM: rate_route,rate_airline_origin,near_hol,o_precip,o_wind,o_temp,o_vis,o_snowy,d_precip,d_wind,d_temp,d_vis,d_snowy
+CAT: dep_bin,Month,DayOfWeek,Origin,Dest,airline_grp
+NUM_TREE: dep_hour,rate_route,rate_airline_origin,near_hol,o_precip,o_wind,o_temp,o_vis,o_snowy,d_precip,d_wind,d_temp,d_vis,d_snowy
+CAT_TREE: Month,DayOfWeek,Origin,Dest,airline_grp

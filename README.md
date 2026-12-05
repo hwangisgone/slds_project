@@ -1,7 +1,7 @@
 # SLDS LS02: predicting major flight disruptions
 
 TODO
-To be completed (see Part 10 of the to-do list).
+To be completed
 
 ## Reproduce
 1. Python 3.11 or newer.
