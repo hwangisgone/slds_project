@@ -48,4 +48,3 @@ Share of picks where the "safest" flight was not disrupted: random pick 89.9%, *
 
 - The data covers 6 airports (ATL, DEN, JFK, MIA, ORD, SFO) and about 403k flights, not 10 airports and 0.8-1.3M flights.
 - The flight-number history feature was replaced by the proposal's fallback (route x time-of-day rate), because 27% of 2025 flights have no flight-number history.
-- `config.py` uses `SEED = 43`. The handoff says 42.
