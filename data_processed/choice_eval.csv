@@ -1,0 +1,17 @@
+split,method,picked_flight_fine
+validation 2024,random pick,0.8962
+validation 2024,Lasso logistic,0.952
+validation 2024,Random forest,0.9493
+validation 2024,D. simple logistic,0.9435
+validation 2024,B2. route x hour past rate,0.9464
+validation 2024,B1. route past rate,0.8993
+validation 2024,A. earliest flight,0.9435
+validation 2024,best possible,0.9995
+test 2025,random pick,0.8986
+test 2025,Lasso logistic,0.9558
+test 2025,Random forest,0.9533
+test 2025,D. simple logistic,0.9459
+test 2025,B2. route x hour past rate,0.9498
+test 2025,B1. route past rate,0.8961
+test 2025,A. earliest flight,0.9459
+test 2025,best possible,0.9994

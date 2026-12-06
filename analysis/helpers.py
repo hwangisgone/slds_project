@@ -129,3 +129,17 @@ def permutation_importance_auc(model, X, y, cols, n_repeats=3):
             drops.append(base - auc(y, model.predict_proba(X_shuf)[:, 1]))
         rows.append({"feature": col, "importance": float(np.mean(drops))})
     return pl.DataFrame(rows).sort("importance", descending=True)
+
+def make_model(num, cat, model):
+    """Pipeline: standard-scale the numeric columns, one-hot encode the categorical ones, then the model.
+    handle_unknown="ignore": a category never seen in training (e.g. a new month level) becomes all zeros
+    instead of an error. Works directly on polars data frames (sklearn reads the column names)."""
+    from sklearn.compose import ColumnTransformer
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+    prep = ColumnTransformer([
+        ("num", StandardScaler(), num),
+        ("cat", OneHotEncoder(handle_unknown="ignore"), cat),
+    ])
+    return Pipeline([("prep", prep), ("model", model)])

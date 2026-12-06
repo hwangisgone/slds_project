@@ -1,0 +1,16 @@
+ratio,method,thr,precision,recall,flagged,cost_per_flight
+3,Lasso logistic,0.26,0.2664,0.0611,0.0236,0.3069
+3,Random forest,0.26,0.2819,0.0875,0.0319,0.3044
+3,D. simple logistic,0.26,0.2942,0.0348,0.0121,0.3063
+3,B2. route x hour past rate,0.28,0.0,0.0,0.0,0.3085
+3,B1. route past rate,0.16,0.0,0.0,0.0,0.3085
+5,Lasso logistic,0.16,0.2038,0.2909,0.1468,0.4814
+5,Random forest,0.17,0.2108,0.2808,0.137,0.4779
+5,D. simple logistic,0.16,0.1955,0.2668,0.1403,0.4898
+5,B2. route x hour past rate,0.18,0.1866,0.1019,0.0562,0.5074
+5,B1. route past rate,0.16,0.0,0.0,0.0,0.5141
+10,Lasso logistic,0.08,0.1385,0.6771,0.5026,0.765
+10,Random forest,0.08,0.1363,0.7008,0.5286,0.7642
+10,D. simple logistic,0.08,0.129,0.6894,0.5495,0.798
+10,B2. route x hour past rate,0.08,0.1335,0.7474,0.5757,0.7585
+10,B1. route past rate,0.09,0.1101,0.7142,0.6669,0.8873

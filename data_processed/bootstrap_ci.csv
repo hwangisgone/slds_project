@@ -1,0 +1,18 @@
+method,metric,estimate,ci_low,ci_high
+Lasso logistic,auc,0.6442,0.6279,0.6601
+Lasso logistic,precision,0.2036,0.1869,0.2208
+Lasso logistic,recall,0.2911,0.2545,0.3269
+Random forest,auc,0.6447,0.6291,0.661
+Random forest,precision,0.2104,0.1938,0.2262
+Random forest,recall,0.2813,0.2497,0.3158
+D. simple logistic,auc,0.6228,0.6033,0.6399
+D. simple logistic,precision,0.1957,0.1788,0.2111
+D. simple logistic,recall,0.268,0.2304,0.3024
+B2. route x hour past rate,auc,0.6357,0.6256,0.6447
+B2. route x hour past rate,precision,0.1871,0.168,0.2044
+B2. route x hour past rate,recall,0.1019,0.0965,0.1075
+Lasso logistic - D. simple logistic,auc_difference,0.0214,0.0152,0.0268
+Lasso logistic - B2. route x hour past rate,auc_difference,0.0084,-0.0048,0.021
+Random forest - D. simple logistic,auc_difference,0.0219,0.0157,0.0295
+Random forest - B2. route x hour past rate,auc_difference,0.009,-0.004,0.0218
+Random forest - Lasso logistic,auc_difference,0.0005,-0.0044,0.0057
