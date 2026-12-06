@@ -2,7 +2,7 @@
 
 Can a flight's scheduled details, the delay history of similar earlier flights and the typical weather at its airports help identify which flights will depart 60+ minutes late or be cancelled? The study covers non-stop flights between six major U.S. airports (ATL, DEN, JFK, MIA, ORD, SFO), using 2023-2024 data to predict 2025.
 
-The report is in `report/` (`main.typ`, compiled to `main.pdf`).
+The report source code is in `report/`
 
 ## How to run
 
@@ -18,6 +18,16 @@ The report is in `report/` (`main.typ`, compiled to `main.pdf`).
    You can also open them in JupyterLab and run each one top to bottom, in number order.
 
 `00_get_data` downloads the raw data (about 36 BTS zips plus 12 NOAA files) into `data_raw/`; this needs internet access and is skipped for files already there. Later notebooks pass data to each other through `data_processed/`, write the tables behind the report to `results/` and figures to `figures/`. All random steps use the seed in `config.py` (`SEED = 43`).
+
+## Compiling the report
+
+The report is written in [Typst](https://typst.app). To compile it to PDF:
+
+1. Install the **Tinymist Typst** extension in VS Code.
+2. Open the whole project folder (not just `report/`) in VS Code, because the report reads figures from `figures/` at the project root.
+3. Open `report/main.typ` and run **Typst: Export the Opened File as Specified Format** from the command palette (`Ctrl+Shift+P`) and chooses PDF. This writes `report/main.pdf`. You can also use **Typst Preview: Preview Opened File** to show a live preview while editing.
+
+Run the notebooks first or make sure that every figure in `figures/` exists.
 
 ## What each file does
 
