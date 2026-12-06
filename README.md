@@ -32,7 +32,7 @@ The report is in `report/` (`main.typ`, compiled to `main.pdf`).
 | `analysis/04_baselines.ipynb` | Scores the simple baselines A, B1, B2, C, D | `baseline_preds.parquet`, `results/baseline_tbl.csv` |
 | `analysis/05_models.ipynb` | Lasso logistic regression and random forest: choices on 2024, final fit on 2023-2024, scores 2025 once | `predictions.parquet`, `models.pkl`, `results/lasso_coefs.csv`, `results/rf_importance.csv` |
 | `analysis/06_threshold.ipynb` | Cost-based cut-off on 2024, final 2025 results, traveller's choice | `results/test_results.csv`, `results/choice_eval.csv`, `figures/test_*.png` |
-| `analysis/07_diagnosis.ipynb` | Calibration, errors by group and day, false alarms, sensitivity checks | `results/calibration.csv`, `results/errors_by_group.csv`, `results/sensitivity.csv` |
+| `analysis/07_diagnosis.ipynb` | Calibration, errors by group and day, false alarms, sensitivity checks, day-level bootstrap | `results/calibration.csv`, `results/errors_by_group.csv`, `results/sensitivity.csv`, `results/bootstrap_ci.csv` |
 
 ## Folders
 

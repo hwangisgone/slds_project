@@ -1,0 +1,8 @@
+quantity,estimate,low,high,share_below_0
+AUC Lasso logistic,0.6445,0.6271,0.6611,
+AUC Random forest,0.6451,0.6289,0.6602,
+AUC D. simple logistic,0.6229,0.604,0.6411,
+AUC B2. route x hour past rate,0.6356,0.6262,0.6448,
+gap Lasso logistic - B2,0.0089,-0.0059,0.0227,0.112
+gap Random forest - B2,0.0095,-0.0042,0.0224,0.086
+gap D. simple logistic - B2,-0.0127,-0.0291,0.0038,0.933
