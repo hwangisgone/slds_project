@@ -3,10 +3,11 @@ from pathlib import Path
 ROOT_PATH = Path(__file__).resolve().parents[1]
 
 RAW_PATH = ROOT_PATH / "data_raw"
-CLEANED_PATH = ROOT_PATH / "data_processed"
+CLEANED_PATH = ROOT_PATH / "data_processed"   # cleaned data and model inputs/outputs
+RESULTS_PATH = ROOT_PATH / "results"          # tables behind the report
 FIG_PATH = ROOT_PATH / "figures"
 
-for d in (RAW_PATH / "weather", CLEANED_PATH, FIG_PATH):
+for d in (RAW_PATH / "weather", CLEANED_PATH, RESULTS_PATH, FIG_PATH):
     d.mkdir(parents=True, exist_ok=True)
 
 SEED = 43     # same random seed for everyone
