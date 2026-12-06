@@ -27,7 +27,7 @@
   caption: caption,
 )
 
-// ---------- document ----------
+// content
 #set document(title: "Which flights will be badly disrupted? Predicting major delays and cancellations at booking time")
 
 #let appendix-content = [
@@ -147,7 +147,7 @@ All BTS times are local times at the airport.
   appendix: appendix-content,
 )
 
-// =====================================================================
+
 = Problem and relevance
 
 When booking a flight, travellers can compare price and schedule, but they cannot see if the flight is going to be on time. A delay of an hour or more, or a cancellation, can mean a missed connection, extra cost and lost time. This project is for travellers choosing an airline and departure time, and asks:
@@ -162,7 +162,7 @@ This is a prediction study. A finding such as "evening flights are disrupted mor
 
 *Target:* A flight counts as disrupted if it was cancelled or left 60 or more minutes after its scheduled time (`Cancelled` = 1 or `DepDelay` $>= 60$). We use the departure delay field because it is the first delay a traveller experiences, and it is recorded even for flights that were later diverted.
 
-// =====================================================================
+
 = Data curation
 
 *Data source:*
@@ -202,7 +202,7 @@ We kept every flight between these airports instead of taking a random sample, s
 - Typical weather is the climate for that month and hour, not the forecast or the weather on the day.
 - Each row is a flight, not a passenger, so we cannot tell how many people a disruption affected or who missed a connection.
 
-// =====================================================================
+
 = Exploratory analysis
 
 #grid(
@@ -217,7 +217,7 @@ The three findings that shaped the methods most, all from 2023--2024:
 - *Time of day and season.* Later flights are disrupted more often: about 4% of 5 AM departures compared with 17.5% at 7 PM, and no flights leave between 2 and 4 AM (@fig:hour). Summer is the worst season (July about 17%) and autumn the best (October and November about 5%, @fig:month). Summer evenings are worst of all, above 25% (@fig:heatmap). Departure time and month therefore became the main predictors.
 - *Bad days.* The worst 5% of days hold 15.5% of all disruptions, about 3 times their proportion. The worst was 19 July 2024, during the CrowdStrike software outage, with 64.5% of flights disrupted (@fig:daily). Because many flights fail together on such days, past rates count only earlier days, and small differences between models should be treated with caution.
 
-// =====================================================================
+
 = Methods and validation <sec:methods>
 
 *Split design.* The models are meant for future flights, so we test them that way: train on 2023, choose settings on 2024, then refit on 2023--2024 and score 2025 once, after every choice was fixed.
@@ -246,7 +246,7 @@ The models do not use:
 *Competing tools.* Both use scikit-learn @sklearn, and data handling uses polars @polars.
 - Lasso logistic regression @tibshirani gives each predictor a weight that shows how strongly it goes with higher or lower odds of disruption. Its penalty sets weak predictors to zero, and the penalty strength is chosen by three-fold cross-validation within the training data.
 - The random forest @breiman averages 300 decision trees, each leaf holding at least 50 flights. It finds combinations such as "summer evening" without being told, but its reasoning is harder to read.
-Extra settings were kept only if they raised 2024 AUC by at least 0.001. The track record of the airport at the same hour raised it from 0.667 to 0.670 and was kept. A summer-evening term (0.667) and giving disrupted flights extra weight during fitting (+0.0008) were dropped.
+Extra settings were kept only if they raised 2024 AUC by at least 0.001. The track record of the airport at the same hour raised it from 0.667 to 0.670 and was kept. A summer-evening term (0.667) and giving disrupted flights extra weight during fitting (+0.0009) were dropped.
 
 *Assumptions.* The lasso assumes each predictor adds its own amount to the odds of disruption, which is why departure time enters in blocks and a summer-evening term had to be tested separately. The forest does not need this. Both models assume that patterns seen in 2023--2024 still hold in 2025.
 
@@ -257,7 +257,6 @@ Extra settings were kept only if they raised 2024 AUC by at least 0.001. The tra
 - Cut-off for flagging: a fixed 0.5 suits a 10% outcome poorly. We count a missed disruption as 5 times as costly as a false alarm (a miss means lost hours and plans, while a false alarm means a less convenient flight), pick the cut-off with the lowest total cost on 2024 (0.16 for the lasso, 0.17 for the forest, @fig:cost) and apply it unchanged to 2025. Costs of 3 and 10 are checked too.
 - Traveller's choice: on each route and day with at least two flights, each method picks the flight it rates safest, and we count how often that flight was not disrupted.
 
-// =====================================================================
 = Results <sec:results>
 
 #figure(
@@ -271,7 +270,7 @@ Extra settings were kept only if they raised 2024 AUC by at least 0.001. The tra
     [B2. Route-by-hour track record], [0.635], [0.636], [18.7%], [10.2%], [5.6%], [18.1%],
     [D. Logistic: hour, month, origin], [0.648], [0.623], [19.6%], [26.7%], [14.0%], [21.4%],
     [Lasso logistic regression], [0.670], [0.645], [20.4%], [29.1%], [14.7%], [22.0%],
-    [Random forest], [0.670], [0.645], [21.1%], [28.1%], [13.7%], [23.0%],
+    [Random forest], [0.670], [0.645], [21.0%], [28.3%], [13.8%], [22.7%],
   ),
   caption: [Results on 2025 (133,184 flights, 10.3% disrupted). AUC 2024 is from models fit on 2023. Precision, recall and the share flagged use the cut-off chosen on 2024 with a miss costing 5 false alarms. B1 flags no flight at its cut-off.],
 ) <tab:results>
@@ -280,7 +279,7 @@ Extra settings were kept only if they raised 2024 AUC by at least 0.001. The tra
 - Both models reach an AUC of 0.645 on 2025 (@fig:roc). The best rule on 2025 is B2 (0.636), while D, the best rule on 2024, falls to 0.623. The gain over B2, 0.009, is small.
 - The gain is clearer among the riskiest flights: 22--23% of the 10% the models rate riskiest were disrupted, compared with 18.1% for B2. The disruption rate rises steadily from the safest to the riskiest tenth of flights (@fig:deciles).
 - The forest is no better than the lasso, so the easier-to-read lasso is enough.
-- Traveller's choice (10,950 route-days in 2025): the flight the lasso rated safest was disrupted 4.4% of the time, compared with 5.0% for B2, 5.4% for the earliest flight and 10.1% for a random pick.
+- Traveller's choice (10,950 route-days in 2025): the flight the lasso rated safest was disrupted 4.4% of the time, compared with 4.9% for B2, 5.3% for the earliest flight and 10.1% for a random pick.
 
 #grid(
   columns: (1fr, 1fr),
@@ -289,18 +288,17 @@ Extra settings were kept only if they raised 2024 AUC by at least 0.001. The tra
   [#nbfig("test_deciles.png", [Disruption rate by risk decile, 2025 (10 = riskiest tenth of flights).]) <fig:deciles>],
 )
 
-Departure time and month are the most useful predictors. In the lasso, with other predictors held fixed, an early (5--8 AM) departure has 0.44 times the odds of disruption of an evening (7--8 PM) one, July 3.5 times the odds of October, and Frontier (F9) 1.8 times the odds of Delta (DL), as shown in @fig:coefs and @fig:airline. In the forest, shuffling departure hour lowers AUC the most (by 0.026), then month (0.018) and the airport-by-hour track record (0.012), as shown in @fig:importance. The route's own track record adds almost nothing, in line with B1's AUC of 0.54 and the small spread between routes (@fig:route), and the lasso kept 57 of its 60 predictors. Typical weather also adds almost nothing: without it, the 2024 AUC is 0.669 instead of 0.670 for the lasso, and 0.671 instead of 0.670 for the forest.
+Departure time and month are the most useful predictors. In the lasso, with other predictors held fixed, an early (5--8 AM) departure has 0.44 times the odds of disruption of an evening (7--8 PM) one, July 3.5 times the odds of October, and Frontier (F9) 1.8 times the odds of Delta (DL), as shown in @fig:coefs and @fig:airline. In the forest, shuffling month or departure hour lowers AUC the most (by 0.021 each), then the airport-by-hour track record (0.010), as shown in @fig:importance. The route's own track record adds almost nothing, in line with B1's AUC of 0.54 and the small spread between routes (@fig:route), and the lasso kept all 60 of its predictors. Typical weather also adds almost nothing: without it, the 2024 AUC is 0.669 instead of 0.670 for the lasso, and 0.671 instead of 0.670 for the forest.
 
 *Uncertainty.* We report 2025 results as single values, without intervals. Because bad days hit many flights at once, the 133,184 test flights carry less independent information than their number suggests, so a 0.009 AUC gap is not firm evidence on its own.
 
 *Diagnostics.*
 - Calibration: for the riskier half of flights, predicted risks match observed rates. The safest tenth is underestimated: predicted 2.5%, observed 4.6% (@fig:calib).
 - Late 2025: the model expected November and December to be quiet (4.9% and 7.0% predicted), but 10.8% and 13.9% of flights were disrupted, and it caught under 7% of those disruptions (@fig:by-month).
-- Bad days: the worst 5% of 2025 days hold 16.5% of all missed disruptions. On 7 December 2025, when 39% of flights were disrupted, the lasso missed 138 of 144.
+- Bad days: the worst 5% of 2025 days hold 18.9% of all missed disruptions. On 7 December 2025, when 39% of flights were disrupted, the lasso missed 138 of 144.
 - Groups: by airport, AUC ranges from 0.62 (ORD, SFO) to 0.67 (ATL). The most confident false alarms are Frontier flights between Miami and Atlanta on June afternoons, rated at about 45% risk.
 - Sensitivity: with a 30-minute limit the lasso AUC is 0.647, and without cancellations it is 0.650. In both cases the models stay ahead of B2 and D. The cost assumption matters more (@fig:cost): if a miss costs 10 false alarms, the lasso flags half of all flights and B2 has a slightly lower cost per flight (0.759 compared with 0.765). If a miss costs 3, the lasso flags 2% of flights and catches 6% of disruptions.
 
-// =====================================================================
 = Discussion
 
 *Answer.* A flight's scheduled details, the track record of similar earlier flights and the typical weather at its airports do help identify which flights are likely to leave 60 or more minutes late or be cancelled, but only modestly. On 2025 flights, the lasso and the random forest ranked flights better than every simple rule (AUC 0.645, compared with 0.636 for the best rule, the route-by-hour track record, @tab:results and @fig:roc). The gap is small, and whether the models also have the lowest cost depends on how costly a missed disruption is assumed to be. Most of the predictive power comes from departure time, month and the airport-by-hour track record, while typical weather adds almost nothing.
@@ -317,7 +315,6 @@ A high rate does not show that an airline or airport is to blame, since it may s
 
 *Next step.* Add more airports and training years, and test whether short-range weather forecasts help travellers who book close to departure.
 
-// =====================================================================
 = Reproducibility and contributions
 
 Everything is in the submitted project folder:
