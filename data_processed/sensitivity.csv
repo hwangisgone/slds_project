@@ -1,0 +1,17 @@
+method,check,auc
+Lasso logistic,auc_main_60min,0.6445
+Random forest,auc_main_60min,0.6451
+D. simple logistic,auc_main_60min,0.6229
+B2. route x hour past rate,auc_main_60min,0.6356
+Lasso logistic,auc_30min,0.6471
+Random forest,auc_30min,0.6466
+D. simple logistic,auc_30min,0.6284
+B2. route x hour past rate,auc_30min,0.644
+Lasso logistic,auc_no_cancellations,0.6497
+Random forest,auc_no_cancellations,0.6502
+D. simple logistic,auc_no_cancellations,0.6268
+B2. route x hour past rate,auc_no_cancellations,0.6447
+Lasso logistic,auc_valid_with_weather,0.6702
+Random forest,auc_valid_with_weather,0.6698
+Lasso logistic,auc_valid_without_weather,0.6689
+Random forest,auc_valid_without_weather,0.671

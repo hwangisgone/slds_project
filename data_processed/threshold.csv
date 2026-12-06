@@ -1,0 +1,16 @@
+method,ratio,thr,cost_per_flight_valid
+Lasso logistic,3,0.26,0.3019838739921245
+Lasso logistic,5,0.16,0.4690643165197825
+Lasso logistic,10,0.08,0.7167972998312394
+Random forest,3,0.26,0.30343146446652913
+Random forest,5,0.17,0.4708944309019314
+Random forest,10,0.08,0.7106769173073317
+D. simple logistic,3,0.26,0.3041965122820176
+D. simple logistic,5,0.16,0.48240765047815487
+D. simple logistic,10,0.08,0.7471591974498406
+B2. route x hour past rate,3,0.28,0.30525407837989876
+B2. route x hour past rate,5,0.18,0.4968010500656291
+B2. route x hour past rate,10,0.08,0.7595649728108007
+B1. route past rate,3,0.16,0.30525407837989876
+B1. route past rate,5,0.16,0.5087567972998313
+B1. route past rate,10,0.09,0.8759422463903994

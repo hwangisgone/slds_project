@@ -29,7 +29,7 @@ each step, and a comment for any change or unusual decision. Python + **polars**
 | `baseline_tbl.csv` | `06_baselines` | Baseline AUCs. |
 | `predictions.parquet`, `models.pkl` | `07_models` | 2024 + 2025 predictions and the final fitted models. Read by 08-09. |
 
-`config.py` exports `CLEANED_PATH`, `FIG_PATH`, `SEED` (=42). (The original starter used `PROC` / `FIG`; those names no longer exist.)
+`config.py` exports `CLEANED_PATH`, `FIG_PATH`, `SEED` (=43). (The original starter used `PROC` / `FIG`; those names no longer exist.)
 
 ### `feature_list.txt` format
 
@@ -169,7 +169,7 @@ The models only matter if they beat these on 2025.
 ## 11. Uncertainty and diagnosis (`09_diagnosis`)
 
 - Disruptions cluster on bad days: the **worst 5% of days hold 15.5% of all disruptions** (about 3x their share). Flights on the same day are not independent.
-- So confidence intervals use a **bootstrap by whole days** (`helpers.boot_metrics`, B = 200, seed 42), including the model-minus-baseline AUC difference on the same resampled days.
+- So confidence intervals use a **bootstrap by whole days** (`helpers.boot_metrics`, B = 200, seed 43), including the model-minus-baseline AUC difference on the same resampled days.
 - Also: calibration (does a 20% score mean 20%?), errors by airport / airline / month, missed disruptions by day, top false alarms.
 - Sensitivity checks: 30- vs 60-minute threshold; excluding cancellations; leaving out weather features.
 
