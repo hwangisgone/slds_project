@@ -1,17 +1,8 @@
-// =====================================================================
-// SLDS 42.510 final report — flight disruption at booking time
-// Every number comes from results/*.csv or notebook output.
-// Do not replace a TODO with an unverified value.
-//
-// Compile: tinymist compile --root . report/main.typ report/report_draft.pdf
-// Figures: show-figures reads PNGs from fig-dir.
-// =====================================================================
-
-// ---------- settings ----------
+// settings
 #let show-figures = true
 #let fig-dir = "../figures/"
 
-// ---------- helpers ----------
+// helpeers
 #import "template.typ": report, need-review
 
 #let todo(body, long: false) = need-review(color: red, inline: not long)[
@@ -143,7 +134,7 @@ All BTS times are local times at the airport.
   short-title: [Predicting flight disruption at booking time],
   course: [42.510 Statistical Learning for Data Science (LS02)],
   info: [
-    Final report #h(1fr) 42.510 Statistical Learning for Data Science (LS02) \
+    *Final report #h(0.5cm) 42.510 Statistical Learning for Data Science (LS02)* \
     Group 5 members: An Yixuan 1011373 - Dang Viet Hoang 1011377 - Tran Bich Loan 1011380
   ],
   abstract: [
@@ -151,7 +142,7 @@ All BTS times are local times at the airport.
   ],
   bibliography: bibliography("refs.bib", title: "References", style: "ieee"),
   after-references: [
-    *AI-use disclosure.* #todo[Temporary draft: check tools and dates.] We used Claude (Anthropic), through Claude Code, to help write and edit the report text, to write the plotting code for the figures, and to review our code and suggest fixes. The data loading, cleaning, features, models and evaluation were coded by the team. We reviewed and rewrote all AI-suggested code, and checked every number in the report against the notebook output. No confidential or personal data were uploaded to an AI service.
+    *AI-use disclosure.* We used Claude (Anthropic), through Claude Code, to help write and edit the report text, to write the plotting code for the figures, and to review our code and suggest fixes. We also used Claude and ChatGPT (OpenAI) to ask questions, explain methods and compare options, and checked the answers against course material and documentation. The data loading, cleaning, features, models and evaluation were coded by the team. We reviewed and rewrote all AI-suggested code, and checked every number in the report against the notebook output. Tools, prompts and checks are listed in `AI_USE.md`. No confidential or personal data were uploaded to an AI service.
   ],
   appendix: appendix-content,
 )
@@ -224,7 +215,7 @@ We kept every flight between these airports instead of taking a random sample, s
 The three findings that shaped the methods most, all from 2023--2024:
 - *Class balance.* Only 9.9% of flights were disrupted, and most of these were long delays: cancellations were about 1.2% of flights, half of them put down to the airline and 40% to weather (@fig:cancel). Calling every flight "on time" would be 90% accurate and catch nothing, so we judge models by AUC, precision and recall, and set the flagging cut-off by cost.
 - *Time of day and season.* Later flights are disrupted more often: about 4% of 5 AM departures compared with 17.5% at 7 PM, and no flights leave between 2 and 4 AM (@fig:hour). Summer is the worst season (July about 17%) and autumn the best (October and November about 5%, @fig:month). Summer evenings are worst of all, above 25% (@fig:heatmap). Departure time and month therefore became the main predictors.
-- *Bad days.* The worst 5% of days hold 15.5% of all disruptions, about 3 times their proportion. The worst was in 19 July 2024, during the CrowdStrike software outage, with 64.5% of flights disrupted (@fig:daily). Because many flights fail together on such days, past rates count only earlier days, and small differences between models should be treated with caution.
+- *Bad days.* The worst 5% of days hold 15.5% of all disruptions, about 3 times their proportion. The worst was 19 July 2024, during the CrowdStrike software outage, with 64.5% of flights disrupted (@fig:daily). Because many flights fail together on such days, past rates count only earlier days, and small differences between models should be treated with caution.
 
 // =====================================================================
 = Methods and validation <sec:methods>
@@ -239,7 +230,7 @@ The models use:
   where $n$ is the number of earlier flights in the group and $k$ how many were disrupted. Once a group has more than 50 earlier flights, its own record counts for more than the overall rate.
 - Typical weather data at the origin and destination for that month and hour.
 
-Mod do not use:
+The models do not use:
 - Anything known only after booking: actual departure time, arrival delay, cancellation details and delay causes. For 2025 flights, track records stop at the end of 2024.
 - Distance and scheduled flight time, because the route almost fixes them.
 - Year, because the training data contain no 2025 flights.
@@ -329,13 +320,13 @@ A high rate does not show that an airline or airport is to blame, since it may s
 // =====================================================================
 = Reproducibility and contributions
 
-Everything in the submitted project folder:
+Everything is in the submitted project folder:
 - `README.md`: how to install the packages and run the notebooks.
-- `analysis/`: notebooks `00_get_data` to `07_diagnosis`, run in order, with shared code in `helpers.py` and settings and the configurations in `config.py`.
+- `analysis/`: notebooks `00_get_data` to `07_diagnosis`, run in order, with shared code in `helpers.py`, and settings and the random seed (43) in `config.py`.
 - `data_raw/`: the BTS and NOAA files, downloaded by `00_get_data` (not uploaded here).
 - `data_processed/`: cleaned data and the data passed between notebooks, such as model features and predictions.
-- `results/`: results from EDA and modeling and analysis.
-- `figures/`: figures folder.
+- `results/`: the tables behind the numbers in this report.
+- `figures/`: every figure in this report.
 
 *Contributions.* All members interpreted the results and reviewed the report.
 - An Yixuan: data collection, data cleaning and quality checks, and baselines.

@@ -1,5 +1,5 @@
 variant,auc_validation,gain_vs_base,kept
-base (05_features lists),0.6674,0.0,true
-+ dep_bin_summer,0.6667,-0.0006,false
-+ rate_origin_hour,0.6702,0.0028,true
-class_weight=balanced,0.6682,0.0008,false
+base (03_features lists),0.6673,0.0,true
++ dep_bin_summer,0.6666,-0.0007,false
++ rate_origin_hour,0.6702,0.0029,true
+class_weight=balanced,0.6682,0.0009,false

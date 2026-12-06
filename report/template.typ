@@ -1,6 +1,3 @@
-// Shared style for the SLDS documents (proposal and final report).
-// Report-only extras (TODO marker, figure placeholders) live in report.typ.
-
 #let proposal(title: [], members: (), info: [], body) = {
   set page(paper: "a4", margin: (x: 1.6cm, y: 1.4cm), columns: 1)
   set text(font: "New Computer Modern", size: 12pt)

@@ -1,6 +1,6 @@
 method,auc,precision,recall,flagged,cost_per_flight,top10_lift,thr
 Lasso logistic,0.6445,0.2038,0.2909,0.1468,0.4814,2.1357,0.16
-Random forest,0.6451,0.2108,0.2808,0.137,0.4779,2.2336,0.17
+Random forest,0.6451,0.2103,0.2827,0.1383,0.478,2.2087,0.17
 D. simple logistic,0.6229,0.1955,0.2668,0.1403,0.4898,2.0826,0.16
 B2. route x hour past rate,0.6356,0.1866,0.1019,0.0562,0.5074,1.7608,0.18
 B1. route past rate,0.5419,0.0,0.0,0.0,0.5141,1.1769,0.16
